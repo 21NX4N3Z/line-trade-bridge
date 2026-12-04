@@ -52,6 +52,17 @@ jobs:
         echo "$SDK_DIR/cmdline-tools/latest/bin" >> $GITHUB_PATH
         echo "$SDK_DIR/platform-tools" >> $GITHUB_PATH
 
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: '8.5'
+
+    - name: Generate Gradle Wrapper
+      working-directory: ./android-apk/source
+      run: |
+        gradle wrapper --gradle-version 8.5 --distribution-type all
+        chmod +x gradlew
+
     - name: Cache Gradle
       uses: actions/cache@v4
       with:
@@ -61,9 +72,6 @@ jobs:
         key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
         restore-keys: |
           gradle-${{ runner.os }}-
-
-    - name: Make gradlew executable
-      run: chmod +x ./android-apk/source/gradlew
 
     - name: Build Release APK
       working-directory: ./android-apk/source

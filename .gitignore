@@ -1,0 +1,100 @@
+# Line Bridge - Git Ignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+line_*.log
+fast_watch.log
+ladder.log
+
+# Data files
+line_inbox.jsonl
+line_*_seen.json
+line_signals_all.jsonl
+line_history*.jsonl
+line_chat_merged.jsonl
+line_uia_*.json
+line_uia_*.log
+line_backtest_report.txt
+ladder_state.json
+fast_watch.lock
+signals.db
+meta_model.json
+paper_positions.json
+paper_closed.jsonl
+real_outcomes.jsonl
+tg_offset.txt
+tg_bot.log
+tg_run.log
+auto.log
+auto_run.log
+server.log
+
+# Config (secrets)
+mt5_account.env
+*.env
+*.key
+*.pem
+
+# Android
+android-apk/source/app/build/
+android-apk/source/.gradle/
+android-apk/source/local.properties
+android-apk/source/gradle/wrapper/gradle-wrapper.jar
+android-apk/*.apk
+
+# Cloudflare
+cloudflare-worker/node_modules/
+cloudflare-worker/package-lock.json
+cloudflare-worker/wrangler.toml.local
+
+# Backup
+backup/
+*.bak
+*_backup.*
+
+# Temporary
+*.tmp
+*.temp
+scratch/

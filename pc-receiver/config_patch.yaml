@@ -1,0 +1,24 @@
+# line-bridge/pc-receiver/config_patch.yaml
+# เพิ่มใน config.yaml (append)
+
+# LINE Notification Bridge
+notif_bridge_enabled: true
+notif_relay_url: "https://line-trade-relay.<your-subdomain>.workers.dev"
+notif_hmac_key: "your-32-byte-hex-key-here"
+notif_poll_interval: 30000
+notif_group_filter: "DuangTrader"
+
+# PA Entry
+PA_CONFIRM: 0              # 0=proximity limit only, 1=wait PA confirm
+PA_TF: "M1"
+PA_MAX_BARS: 12
+PA_PROXIMITY_TICKS: 0.5    # ticks from zone edge for limit
+
+# Ladder
+line_ladder: 3             # 3 legs
+LINE_LADDER_LOTS: 0.01     # lot per leg
+LINE_LADDER_BE_OFFSET: 0.10
+LINE_LADDER_POLL: 3
+
+# TP Mode
+line_tp_mode: last         # use furthest TP (TP3)
